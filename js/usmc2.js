@@ -41,14 +41,15 @@ export function buildMQ9(def) {
   sign.forEach(s => { gW.add(foil({ side: s, x: 1.7, y: 0, z: 0.5, rc: 1.6, tc: 0.75, span: 9.5, sweep: 0.35, th: 0.1, dih: 0.12 }, hz)); { const wo = { side: s, x: 1.7, y: 0, z: 0.5, rc: 1.6, tc: 0.75, span: 9.5, sweep: 0.35, th: 0.1, dih: 0.12 }; gW.add(wingLine(wo, 0.72, 0.1, 0.95, MAT.dark)); } });
   const gS = mb.part('Weapons', 'Hellfire missiles and laser-guided bombs on underwing hardpoints.', [0, -3, 0]);
   sign.forEach(s => { [2.0, 4.0].forEach((z, i) => { gS.add(at(pylon(0.25, 1.4), 1.2, -0.05, s * z)); const m = missile(1.6, 0.09, 0x4a5258); m.position.set(1.2, -0.3, s * z); gS.add(m); }); const b = bomb(2.3, 0.15, 0x5a6258); b.position.set(1.1, -0.35, s * 6.0); gS.add(b); gS.add(at(pylon(0.25, 1.4), 1.1, -0.08, s * 6.0)); });
-  const gT = mb.part('Inverted V-Tail', 'Distinctive V-tail slanting DOWN-and-out below the boom with the tail wheel/prop clearance.', [-4, -3, 0]);
-  sign.forEach(s => { const f = foil({ side: s, x: 0, y: 0, z: 0.1, rc: 1.9, tc: 1.0, span: 2.6, sweep: 0.9, th: 0.07 }, hz); const g = new THREE.Group(); g.add(f); g.rotation.x = s * 0.75; g.position.set(-3.2, 0.1, 0); gT.add(g); });   // mirrored pair, both sloping DOWN and out
-  gT.add(box(0.1, 0.9, 0.1, MAT.dark, -3.9, -0.4, 0)); gT.add(box(0.6, 0.12, 0.12, MAT.dark, -4.0, -0.88, 0));
+  const gT = mb.part('Y-Tail', 'MQ-9 tail is a "Y": two ruddervators slanting UP-and-out plus one ventral fin pointing straight DOWN (the MQ-1 Predator has an inverted V instead). The pusher prop sits behind it.', [-4, -3, 0]);
+  sign.forEach(s => { const f = foil({ side: s, x: 0, y: 0, z: 0.1, rc: 1.7, tc: 0.9, span: 2.3, sweep: 0.8, th: 0.07 }, hz); const g = new THREE.Group(); g.add(f); g.rotation.x = -s * 0.8; g.position.set(-2.6, 0.12, 0); gT.add(g); });   // two ruddervators slanting up and out
+  { const v = foil({ side: 1, x: 0, y: 0, z: 0.05, rc: 1.7, tc: 0.8, span: 1.3, sweep: 0.9, th: 0.07 }, hz), g = new THREE.Group(); g.add(v); g.rotation.x = Math.PI / 2; g.position.set(-2.6, -0.1, 0); gT.add(g);   // ventral fin straight down
+    gT.add(box(0.7, 0.07, 0.12, MAT.dark, -3.55, -1.37, 0)); }   // tail bumper at the bottom of the fin
   const gE = mb.part('Pusher Propeller & Engine', 'Honeywell TPE331 turboprop driving a 3-blade pusher prop at the rear.', [-4, 0, 0]);
   gE.add(loft([{ x: -3.4, w: 0.4, t: 0.42, b: 0.38 }, { x: -4.4, w: 0.45, t: 0.46, b: 0.4 }, { x: -5.0, w: 0.2, t: 0.2, b: 0.2 }], hzD, { seg: 18 })); const p = propeller(1.0, 3, { chord: 0.28, spinnerR: 0.16, scim: 0.04 }); p.position.set(-5.0, 0, 0); p.rotation.y = Math.PI; gE.add(p); mb.spin(p, 'x', 26); gE.add(box(0.8, 0.2, 0.08, MAT.dark, -3.8, 0.34, 0));
   const gG = mb.part('Landing Gear', 'Fixed-ish tricycle gear.', [0, -3, 0]);
   { const n = gearLeg(0.85, { r: 0.18, w: 0.12, strutR: 0.04 }); n.position.set(3.3, -0.4, 0); gG.add(n); sign.forEach(s => { const m = gearLeg(0.85, { r: 0.22, w: 0.14, strutR: 0.045 }); m.position.set(-0.8, -0.4, s * 0.55); gG.add(m); }); }
-  mb.pin('Inverted V-tail', 'Tail surfaces slope DOWN.', [-4.1, -0.7, 1.2], gT); mb.pin('Rear pusher propeller', 'Propeller at the BACK.', [-5.0, 0, 0], gE); mb.pin('Bulbous nose', 'Satcom dome + sensor ball.', [4.3, 0.9, 0], gF);
+  mb.pin('Y-tail', 'Two ruddervators slope UP plus a ventral fin pointing DOWN.', [-3.6, 0.4, 1.0], gT); mb.pin('Rear pusher propeller', 'Propeller at the BACK.', [-5.0, 0, 0], gE); mb.pin('Bulbous nose', 'Satcom dome + sensor ball.', [4.3, 0.9, 0], gF);
   return mb.result();
 }
 // Conformal surface patch cut out of a loft hull: samples the hull's own vertex grid between x0..x1 and angle a0..a1 (deg; 0 = +Z side, 90 = top, 180 = -Z side)

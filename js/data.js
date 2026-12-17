@@ -100,7 +100,7 @@ export const PLATFORMS = [
     tells: ['Tilting proprotors at wingtips', 'H-tail', 'No extra fuel sponsons (vs CMV-22B)'], vs: ['cmv22'] },
   { id: 'mq9', group: 'usmc', type: 'Unmanned Aircraft System (UAS)', abbr: 'MQ-9A', cls: 'Reaper', env: 'air',
     mission: 'Remotely Piloted Aircraft used for hunter-killer operations, combining ISR with strike operations; also CAS and Combat Search and Rescue.', role: 'Multi-mission, medium-altitude, long-endurance UAS',
-    tells: ['Inverted V-tail', 'Rear pusher propeller', 'Long straight wings, no cockpit'], vs: [] },
+    tells: ['Y-tail (two surfaces slope UP, one ventral fin points DOWN)', 'Rear pusher propeller', 'Long straight wings, no cockpit'], vs: [] },
   { id: 'kc130', group: 'usmc', type: 'Tanker / Transport', abbr: 'KC-130', cls: 'Hercules Tanker', env: 'air',
     mission: 'Primarily aerial refueling but also expeditionary transport for cargo, troops and supplies — the backbone of USMC aviation.', role: 'Multi-mission',
     tells: ['Four turboprops, high straight wing', 'Refueling pods under wings'], vs: [] },
